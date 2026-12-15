@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2412
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.financialinvestmentadvisory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2412")
+  (:iri-base "https://itonami.cloud/ns/financial-investment-advisory#")
+
+  (class :financial-investment-advisory/AdvisoryEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/engagementId)
+    (:required [:financial-investment-advisory/engagementId :financial-investment-advisory/investorName :financial-investment-advisory/engagementStart :financial-investment-advisory/engagementEnd :financial-investment-advisory/riskToleranceScore :financial-investment-advisory/isActive])
+    (:invariant "An engagement must transition through :intake -> :advise -> :govern -> :decide before any record is committed; no record may be archived whi")
+    (:meaning "governor"))
+
+  (class :financial-investment-advisory/AdvisoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/recordId)
+    (:required [:financial-investment-advisory/recordId :financial-investment-advisory/recordType :financial-investment-advisory/archivedAt :financial-investment-advisory/isArchived :financial-investment-advisory/documentHash :financial-investment-advisory/engagementId :financial-investment-advisory/taskId])
+    (:invariant "Every AdvisoryRecord must carry a documentHash; any mutation to the record content invalidates the hash and requires re-verification before")
+    (:meaning "invariant"))
+
+  (class :financial-investment-advisory/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/decisionId)
+    (:required [:financial-investment-advisory/decisionId :financial-investment-advisory/decisionOutcome :financial-investment-advisory/decidedAt :financial-investment-advisory/confidenceScore :financial-investment-advisory/requiresHumanApproval :financial-investment-advisory/governorVersion :financial-investment-advisory/recordId])
+    (:invariant "A GovernorDecision with outcome :commit may only be issued for an AdvisoryRecord whose associated SuitabilityAssessment has overallSuitabili")
+    (:meaning "precondition"))
+
+  (class :financial-investment-advisory/DocumentHandlingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/taskId)
+    (:required [:financial-investment-advisory/taskId :financial-investment-advisory/taskType :financial-investment-advisory/assignedRobotId :financial-investment-advisory/startedAt :financial-investment-advisory/completedAt :financial-investment-advisory/isCompleted])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no subsequent action may modify its entryHash, eventTimestamp, or eventType fields.")
+    (:meaning "invariant"))
+
+  (class :financial-investment-advisory/SuitabilityAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/assessmentId)
+    (:required [:financial-investment-advisory/assessmentId :financial-investment-advisory/assessmentDate :financial-investment-advisory/overallSuitability :financial-investment-advisory/riskMatchScore :financial-investment-advisory/isReviewed :financial-investment-advisory/engagementId])
+    (:invariant "A DocumentHandlingTask must have a non-null assignedRobotId before execution begins; tasks without an assigned robot remain in pending state")
+    (:meaning "role"))
+
+  (class :financial-investment-advisory/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-investment-advisory/DomainGovernedArtifact])
+    (:primary-key :financial-investment-advisory/entryId)
+    (:required [:financial-investment-advisory/entryId :financial-investment-advisory/eventTimestamp :financial-investment-advisory/eventType :financial-investment-advisory/actorId :financial-investment-advisory/entryHash :financial-investment-advisory/isImmutable :financial-investment-advisory/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the practice's audit ledger, recording state transitions, decisions, and actions for regulatory compliance and transparency."))
+
+  (relation :financial-investment-advisory/engagementRecords
+    (:from :financial-investment-advisory/AdvisoryEngagement)
+    (:to :financial-investment-advisory/AdvisoryRecord)
+    (:foreign-key :financial-investment-advisory/engagementId))
+
+  (relation :financial-investment-advisory/engagementAssessments
+    (:from :financial-investment-advisory/AdvisoryEngagement)
+    (:to :financial-investment-advisory/SuitabilityAssessment)
+    (:foreign-key :financial-investment-advisory/engagementId))
+
+  (relation :financial-investment-advisory/recordGovernorDecisions
+    (:from :financial-investment-advisory/AdvisoryRecord)
+    (:to :financial-investment-advisory/GovernorDecision)
+    (:foreign-key :financial-investment-advisory/recordId))
+
+  (relation :financial-investment-advisory/taskHandlesRecords
+    (:from :financial-investment-advisory/DocumentHandlingTask)
+    (:to :financial-investment-advisory/AdvisoryRecord)
+    (:foreign-key :financial-investment-advisory/taskId))
+
+  (relation :financial-investment-advisory/decisionAuditEntries
+    (:from :financial-investment-advisory/GovernorDecision)
+    (:to :financial-investment-advisory/AuditLedgerEntry)
+    (:foreign-key :financial-investment-advisory/decisionId))
+
+  (action :financial-investment-advisory/open-engagement
+    (:target :financial-investment-advisory/AdvisoryEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new advisory engagement record, initiating the intake phase of the actor state graph."))
+
+  (action :financial-investment-advisory/archive-record
+    (:target :financial-investment-advisory/AdvisoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves an advisory record to archival storage, triggering a document handling task for the robotic agent."))
+
+  (action :financial-investment-advisory/request-governor-approval
+    (:target :financial-investment-advisory/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a pending advisory action to the FinancialAdvisoryGovernor for human-in-the-loop approval when the governor outcome is request-approval."))
+
+  (action :financial-investment-advisory/execute-document-task
+    (:target :financial-investment-advisory/DocumentHandlingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a document handling task to the assigned robotic agent for processing within the secure archival system."))
+
+  (action :financial-investment-advisory/seal-audit-entry
+    (:target :financial-investment-advisory/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies an immutable seal to an audit ledger entry, computing its cryptographic hash and preventing further modification."))
+
+)
