@@ -1,5 +1,3 @@
-export { archiveRecord } from './actions/archiveRecord.js';
-export { executeDocumentTask } from './actions/executeDocumentTask.js';
-export { openEngagement } from './actions/openEngagement.js';
-export { requestGovernorApproval } from './actions/requestGovernorApproval.js';
-export { sealAuditEntry } from './actions/sealAuditEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

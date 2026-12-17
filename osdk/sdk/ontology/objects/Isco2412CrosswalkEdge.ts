@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisoryRecord } from './AdvisoryRecord.js';
+import type { Isco2412ConceptNode } from './Isco2412ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DocumentHandlingTask {
+export namespace Isco2412CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedRobotId'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'startedAt'
-    | 'taskId'
-    | 'taskType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly task: AdvisoryRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2412ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedRobotId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedRobotId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace DocumentHandlingTask {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taskId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly taskType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace DocumentHandlingTask {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DocumentHandlingTask, DocumentHandlingTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2412CrosswalkEdge, Isco2412CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentHandlingTask.Props = keyof DocumentHandlingTask.Props,
-  > = $Osdk.Instance<DocumentHandlingTask, OPTIONS, K>;
+    K extends keyof Isco2412CrosswalkEdge.Props = keyof Isco2412CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2412CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentHandlingTask.Props = keyof DocumentHandlingTask.Props,
+    K extends keyof Isco2412CrosswalkEdge.Props = keyof Isco2412CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DocumentHandlingTask extends $ObjectTypeDefinition {
+export interface Isco2412CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DocumentHandlingTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco2412CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DocumentHandlingTask.ObjectSet;
-    props: DocumentHandlingTask.Props;
-    linksType: DocumentHandlingTask.Links;
-    strictProps: DocumentHandlingTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'DocumentHandlingTask';
-    description: 'A robotics-managed task for processing, filing, or retrieving advisory documents within the secure archival system.';
-    displayName: 'Document Handling Task';
+    objectSet: Isco2412CrosswalkEdge.ObjectSet;
+    props: Isco2412CrosswalkEdge.Props;
+    linksType: Isco2412CrosswalkEdge.Links;
+    strictProps: Isco2412CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2412CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2412 concepts to external registries.';
+    displayName: 'ISCO-2412 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface DocumentHandlingTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      task: $ObjectMetadata.Link<AdvisoryRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2412ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedRobotId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedRobotId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface DocumentHandlingTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'MappingRelation'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'RepositoryAnchorId'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskType'
+       *   display name: 'TargetConceptCode'
        */
-      taskType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface DocumentHandlingTask extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DocumentHandlingTask';
+    rid: 'ri.Isco2412CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DocumentHandlingTask = {
+export const Isco2412CrosswalkEdge = {
   type: 'object',
-  apiName: 'DocumentHandlingTask',
+  apiName: 'Isco2412CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DocumentHandlingTask',
+    rid: 'ri.Isco2412CrosswalkEdge',
   },
-} satisfies DocumentHandlingTask & { internalDoNotUseMetadata: { rid: string } } as DocumentHandlingTask;
+} satisfies Isco2412CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2412CrosswalkEdge;

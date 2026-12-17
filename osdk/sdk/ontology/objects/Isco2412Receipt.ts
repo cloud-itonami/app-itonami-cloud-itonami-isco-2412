@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisoryEngagement } from './AdvisoryEngagement.js';
+import type { Isco2412SchemeEntry } from './Isco2412SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SuitabilityAssessment {
+export namespace Isco2412Receipt {
   export type PropertyKeys =
-    | 'assessmentDate'
-    | 'assessmentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReviewed'
-    | 'overallSuitability'
-    | 'riskMatchScore'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: $SingleLinkAccessor<AdvisoryEngagement>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2412SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssessmentId'
-     */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace SuitabilityAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementId'
-     */
-    readonly engagementId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace SuitabilityAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReviewed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverallSuitability'
+     *   display name: 'ReceiptId'
      */
-    readonly overallSuitability: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskMatchScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskMatchScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SuitabilityAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SuitabilityAssessment, SuitabilityAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2412Receipt, Isco2412Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SuitabilityAssessment.Props = keyof SuitabilityAssessment.Props,
-  > = $Osdk.Instance<SuitabilityAssessment, OPTIONS, K>;
+    K extends keyof Isco2412Receipt.Props = keyof Isco2412Receipt.Props,
+  > = $Osdk.Instance<Isco2412Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SuitabilityAssessment.Props = keyof SuitabilityAssessment.Props,
+    K extends keyof Isco2412Receipt.Props = keyof Isco2412Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SuitabilityAssessment extends $ObjectTypeDefinition {
+export interface Isco2412Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SuitabilityAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isco2412Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SuitabilityAssessment.ObjectSet;
-    props: SuitabilityAssessment.Props;
-    linksType: SuitabilityAssessment.Links;
-    strictProps: SuitabilityAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'SuitabilityAssessment';
-    description: 'A structured assessment evaluating whether an investment recommendation is suitable for a given investor based on risk tolerance, objectives, and financial situation.';
-    displayName: 'Suitability Assessment';
+    objectSet: Isco2412Receipt.ObjectSet;
+    props: Isco2412Receipt.Props;
+    linksType: Isco2412Receipt.Links;
+    strictProps: Isco2412Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2412Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2412.';
+    displayName: 'ISCO-2412 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface SuitabilityAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<AdvisoryEngagement, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2412SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssessmentId'
-       */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface SuitabilityAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementId'
-       */
-      engagementId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface SuitabilityAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      isReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverallSuitability'
+       *   display name: 'ReceiptId'
        */
-      overallSuitability: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskMatchScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskMatchScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SuitabilityAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SuitabilityAssessment';
+    rid: 'ri.Isco2412Receipt';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SuitabilityAssessment = {
+export const Isco2412Receipt = {
   type: 'object',
-  apiName: 'SuitabilityAssessment',
+  apiName: 'Isco2412Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SuitabilityAssessment',
+    rid: 'ri.Isco2412Receipt',
   },
-} satisfies SuitabilityAssessment & { internalDoNotUseMetadata: { rid: string } } as SuitabilityAssessment;
+} satisfies Isco2412Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2412Receipt;
